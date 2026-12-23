@@ -34,7 +34,6 @@ Documentation and design live in [`docs/`](docs/); start with [`docs/spec.md`](d
 ./gradlew assembleDebug            # build the debug APK
 ./gradlew testDebugUnitTest        # JVM unit tests
 ./gradlew lintDebug                # Android lint
-./gradlew connectedDebugAndroidTest  # instrumented tests, needs a device or emulator
 ```
 
 ## Layout
@@ -44,7 +43,6 @@ Documentation and design live in [`docs/`](docs/); start with [`docs/spec.md`](d
 - `app/src/main/res/` - resources
 - `app/src/main/keepRules/` - R8 keep rules
 - `app/src/test/` - unit tests
-- `app/src/androidTest/` - instrumented tests
 - `gradle/libs.versions.toml` - version catalog
 
 ## Conventions

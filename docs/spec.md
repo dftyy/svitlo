@@ -17,6 +17,8 @@ The widget sends the `search` request every 30 minutes.
 
 Without a connection, the widget keeps showing the last saved schedule, with the time it was updated.
 
+The schedule is compared with the Android system time, in the time zone set on the device.
+
 ## Widgets
 
 The app supports different widget types.
