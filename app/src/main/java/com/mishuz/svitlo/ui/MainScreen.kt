@@ -40,7 +40,6 @@ import com.mishuz.svitlo.R
 import com.mishuz.svitlo.data.Address
 import com.mishuz.svitlo.data.OutageParser
 import com.mishuz.svitlo.data.SavedAddress
-import com.mishuz.svitlo.data.SearchResult
 import com.mishuz.svitlo.data.TimeRange
 import com.mishuz.svitlo.domain.PowerStatus
 import com.mishuz.svitlo.domain.powerStatus
@@ -50,7 +49,6 @@ import com.mishuz.svitlo.ui.theme.statusColors
 import java.util.Calendar
 import java.util.TimeZone
 import kotlinx.coroutines.delay
-import org.json.JSONException
 
 private const val CLOCK_STEP_MILLIS = 15_000L
 
@@ -59,6 +57,7 @@ fun MainScreen(
     state: MainUiState,
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
+    onAddWidget: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val entry = state.book?.activeEntry ?: return
@@ -69,7 +68,16 @@ fun MainScreen(
             delay(CLOCK_STEP_MILLIS)
         }
     }
-    MainContent(entry, state.refreshing, state.refreshFailed, now, onOpenAddresses, onRefresh, modifier)
+    MainContent(
+        entry = entry,
+        refreshing = state.refreshing,
+        refreshFailed = state.refreshFailed,
+        now = now,
+        onOpenAddresses = onOpenAddresses,
+        onRefresh = onRefresh,
+        onAddWidget = onAddWidget,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -80,9 +88,10 @@ private fun MainContent(
     now: Long,
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
+    onAddWidget: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val result = remember(entry.response) { entry.response?.let(::readResult) }
+    val result = remember(entry.response) { OutageParser.parseSaved(entry.response) }
     val queue = result?.queues?.firstOrNull()
 
     Column(
@@ -151,13 +160,13 @@ private fun MainContent(
                 textAlign = TextAlign.Center,
             )
         }
-    }
-}
 
-private fun readResult(response: String): SearchResult? = try {
-    OutageParser.parseSearch(response)
-} catch (_: JSONException) {
-    null
+        if (onAddWidget != null) {
+            Button(onClick = onAddWidget, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(stringResource(R.string.add_widget))
+            }
+        }
+    }
 }
 
 @Composable
@@ -350,6 +359,7 @@ private fun MainContentPreview() {
             now = System.currentTimeMillis(),
             onOpenAddresses = {},
             onRefresh = {},
+            onAddWidget = {},
         )
     }
 }

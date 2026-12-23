@@ -1,6 +1,6 @@
 # Implementation plan
 
-Behavior is described in [`spec.md`](spec.md), visuals in [`design/project/`](design/project/).
+Behavior is described in [`spec.md`](spec.md).
 
 ## Stages
 

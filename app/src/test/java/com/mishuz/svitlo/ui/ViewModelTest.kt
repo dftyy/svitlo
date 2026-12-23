@@ -99,5 +99,6 @@ class ViewModelTest {
 
         assertTrue(viewModel.state.value.refreshFailed)
         assertEquals("old", repository.book.value.activeEntry?.response)
+        assertEquals(true, repository.book.value.activeEntry?.failed)
     }
 }

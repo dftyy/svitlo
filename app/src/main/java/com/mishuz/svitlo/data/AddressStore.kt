@@ -22,6 +22,8 @@ interface AddressRepository {
     suspend fun delete(address: Address)
 
     suspend fun saveResponse(address: Address, response: String, fetchedAt: Long)
+
+    suspend fun markFailed(address: Address)
 }
 
 val Context.addressDataStore: DataStore<Preferences> by preferencesDataStore("addresses")
@@ -38,6 +40,8 @@ class AddressStore(private val dataStore: DataStore<Preferences>) : AddressRepos
 
     override suspend fun saveResponse(address: Address, response: String, fetchedAt: Long) =
         update { it.saveResponse(address, response, fetchedAt) }
+
+    override suspend fun markFailed(address: Address) = update { it.markFailed(address) }
 
     private suspend fun update(change: (AddressBook) -> AddressBook) {
         dataStore.edit { preferences -> preferences[KEY] = encode(change(read(preferences))) }
@@ -56,7 +60,8 @@ class AddressStore(private val dataStore: DataStore<Preferences>) : AddressRepos
                     .put("street", saved.address.street)
                     .put("house", saved.address.house)
                     .putOpt("response", saved.response)
-                    .putOpt("fetched_at", saved.fetchedAt),
+                    .putOpt("fetched_at", saved.fetchedAt)
+                    .put("failed", saved.failed),
             )
         }
         return JSONObject()
@@ -79,6 +84,7 @@ class AddressStore(private val dataStore: DataStore<Preferences>) : AddressRepos
                 ),
                 response = if (entry.has("response")) entry.getString("response") else null,
                 fetchedAt = if (entry.has("fetched_at")) entry.getLong("fetched_at") else null,
+                failed = entry.optBoolean("failed"),
             )
         }
         AddressBook(addresses, addresses.getOrNull(root.getInt("active"))?.address)

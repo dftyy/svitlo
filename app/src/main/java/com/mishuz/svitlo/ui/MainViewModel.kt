@@ -59,6 +59,7 @@ class MainViewModel(
                 repository.saveResponse(address, response, clock())
                 mutableState.update { it.copy(refreshing = false) }
             } catch (_: IOException) {
+                repository.markFailed(address)
                 mutableState.update { it.copy(refreshing = false, refreshFailed = true) }
             }
         }

@@ -5,6 +5,8 @@ data class SavedAddress(
     val address: Address,
     val response: String? = null,
     val fetchedAt: Long? = null,
+    /** Whether the latest request for this address failed. */
+    val failed: Boolean = false,
 )
 
 /** The saved addresses. One of them is active whenever the list is not empty. */
@@ -39,7 +41,10 @@ data class AddressBook(
     fun saveResponse(address: Address, response: String, fetchedAt: Long): AddressBook =
         copy(
             addresses = addresses.map {
-                if (it.address == address) it.copy(response = response, fetchedAt = fetchedAt) else it
+                if (it.address == address) it.copy(response = response, fetchedAt = fetchedAt, failed = false) else it
             },
         )
+
+    fun markFailed(address: Address): AddressBook =
+        copy(addresses = addresses.map { if (it.address == address) it.copy(failed = true) else it })
 }

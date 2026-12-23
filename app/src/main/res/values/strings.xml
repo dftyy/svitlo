@@ -48,4 +48,25 @@
     <string name="delete">Видалити</string>
     <string name="delete_address_question">Видалити адресу?</string>
     <string name="cancel">Скасувати</string>
+
+    <string name="add_widget">Додати віджет</string>
+    <string name="widget_large">Великий (4×2)</string>
+    <string name="widget_small">Малий (2×2)</string>
+    <string name="widget_large_description">Поточний стан і наступне відключення</string>
+    <string name="widget_small_description">Поточний стан коротко</string>
+    <string name="widget_no_address">Додайте адресу в застосунку</string>
+    <string name="widget_no_data">Відкрийте застосунок, щоб отримати графік</string>
+    <string name="widget_updated">Оновлено %1$s</string>
+    <string name="widget_small_offline">%1$s · дані від %2$s</string>
+    <string name="widget_tomorrow_without_power">Завтра без світла</string>
+    <string name="widget_without_power_on">%1$s без світла</string>
+    <string name="widget_turns_off">Вимкнуть</string>
+    <string name="widget_turns_off_tomorrow">Завтра вимкнуть</string>
+    <string name="widget_turns_off_on">%1$s вимкнуть</string>
+    <string name="widget_turns_on_at">Увімкнуть о</string>
+    <string name="widget_until">До</string>
+    <string name="widget_estimated_until">Орієнтовно до</string>
+    <string name="widget_inactive_short">Графік не діє</string>
+    <string name="widget_inactive_text">Екстрені відключення. Світло можуть вимкнути поза графіком.</string>
+    <string name="widget_inactive_short_text">Екстрені відключення</string>
 </resources>

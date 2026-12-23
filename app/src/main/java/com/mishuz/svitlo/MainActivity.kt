@@ -7,6 +7,11 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.mishuz.svitlo.data.AddressStore
@@ -16,6 +21,10 @@ import com.mishuz.svitlo.ui.AddressPickViewModel
 import com.mishuz.svitlo.ui.MainViewModel
 import com.mishuz.svitlo.ui.SvitloApp
 import com.mishuz.svitlo.ui.theme.SvitloTheme
+import com.mishuz.svitlo.widget.AddWidgetDialog
+import com.mishuz.svitlo.widget.canPinWidgets
+import com.mishuz.svitlo.widget.updateWidgets
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -36,9 +45,22 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
         )
+        // Widgets show the same saved data, so they are redrawn when it changes.
+        lifecycleScope.launch {
+            repository.book.collect { updateWidgets(applicationContext) }
+        }
+        val canAddWidget = canPinWidgets(this)
         setContent {
             SvitloTheme {
-                SvitloApp(mainViewModel, pickViewModel)
+                var choosingWidget by rememberSaveable { mutableStateOf(false) }
+                SvitloApp(
+                    mainViewModel = mainViewModel,
+                    pickViewModel = pickViewModel,
+                    onAddWidget = { choosingWidget = true }.takeIf { canAddWidget },
+                )
+                if (choosingWidget) {
+                    AddWidgetDialog(onDismiss = { choosingWidget = false })
+                }
             }
         }
     }

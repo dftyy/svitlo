@@ -44,7 +44,7 @@ If the response reports an emergency or planned outage, or that the schedule is 
 
 ## Design
 
-The chosen style is **A** (light). Mockups of the app screens and widget states are in [`design/project/`](design/project/). The widget uses the system font.
+The chosen style is **A** (light). Mockups of the app screens and widget states are on the [design canvas](https://claude.ai/artifact/SFWGVy2C1z4SSN4EvQEShm) (private to its owner). The widget uses the system font.
 
 ## Data source
 

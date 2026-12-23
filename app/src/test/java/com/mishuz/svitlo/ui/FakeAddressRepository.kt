@@ -18,4 +18,6 @@ class FakeAddressRepository(initial: AddressBook = AddressBook()) : AddressRepos
 
     override suspend fun saveResponse(address: Address, response: String, fetchedAt: Long) =
         book.update { it.saveResponse(address, response, fetchedAt) }
+
+    override suspend fun markFailed(address: Address) = book.update { it.markFailed(address) }
 }

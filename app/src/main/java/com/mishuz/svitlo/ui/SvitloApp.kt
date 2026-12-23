@@ -20,6 +20,7 @@ private enum class Screen { MAIN, ADDRESSES, NEW_ADDRESS }
 fun SvitloApp(
     mainViewModel: MainViewModel,
     pickViewModel: AddressPickViewModel,
+    onAddWidget: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
@@ -44,6 +45,7 @@ fun SvitloApp(
                 state = main,
                 onOpenAddresses = { screen = Screen.ADDRESSES },
                 onRefresh = mainViewModel::refresh,
+                onAddWidget = onAddWidget,
                 modifier = content,
             )
 

@@ -47,6 +47,13 @@ object OutageParser {
         )
     }
 
+    /** For a saved response: null when there is none or it can no longer be read. */
+    fun parseSaved(response: String?): SearchResult? = try {
+        response?.let(::parseSearch)
+    } catch (_: JSONException) {
+        null
+    }
+
     private fun parseQueue(queue: JSONObject): OutageQueue {
         // An empty schedule may come as [] instead of {}.
         val schedule = queue.optJSONObject("schedule")
