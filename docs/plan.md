@@ -24,4 +24,4 @@ Network requests and JSON parsing in the app use what is built into Android.
 
 ## Updates
 
-The app checks for schedule changes every 30 minutes. Between checks, the status is worked out from the saved schedule.
+The app checks for schedule changes every 15 minutes. Between checks, the status is worked out from the saved schedule.

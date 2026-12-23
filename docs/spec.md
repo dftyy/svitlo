@@ -19,7 +19,7 @@ The app uses the light style only and the system font.
 
 ## Updates
 
-The widget sends the `search` request every 30 minutes.
+While there is a widget, the app sends the `search` request every 15 minutes, also when it is closed. The widgets are redrawn at every hour and half hour, and when the time or time zone changes. Android may delay background work to save battery, so an update can be late by some minutes.
 
 Without a connection, the widget keeps showing the last saved schedule, with the time it was updated.
 

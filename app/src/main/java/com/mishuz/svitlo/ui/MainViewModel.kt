@@ -6,7 +6,7 @@ import com.mishuz.svitlo.data.Address
 import com.mishuz.svitlo.data.AddressBook
 import com.mishuz.svitlo.data.AddressRepository
 import com.mishuz.svitlo.data.OutageApi
-import java.io.IOException
+import com.mishuz.svitlo.data.refreshSchedule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,14 +54,8 @@ class MainViewModel(
         mutableState.update { it.copy(refreshing = address != null, refreshFailed = false) }
         if (address == null) return
         refreshJob = scope.launch {
-            try {
-                val response = api.searchResponse(address)
-                repository.saveResponse(address, response, clock())
-                mutableState.update { it.copy(refreshing = false) }
-            } catch (_: IOException) {
-                repository.markFailed(address)
-                mutableState.update { it.copy(refreshing = false, refreshFailed = true) }
-            }
+            val succeeded = refreshSchedule(address, repository, api, clock)
+            mutableState.update { it.copy(refreshing = false, refreshFailed = !succeeded) }
         }
     }
 

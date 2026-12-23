@@ -24,6 +24,7 @@ import com.mishuz.svitlo.ui.SvitloApp
 import com.mishuz.svitlo.ui.theme.SvitloTheme
 import com.mishuz.svitlo.widget.AddWidgetSheet
 import com.mishuz.svitlo.widget.canPinWidgets
+import com.mishuz.svitlo.widget.syncUpdates
 import com.mishuz.svitlo.widget.updateWidgets
 import kotlinx.coroutines.launch
 
@@ -50,6 +51,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repository.book.collect { updateWidgets(applicationContext) }
         }
+        // For widgets added before, or whose jobs were lost.
+        syncUpdates(applicationContext)
         val canAddWidget = canPinWidgets(this)
         setContent {
             SvitloTheme {

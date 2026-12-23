@@ -45,6 +45,7 @@ import com.mishuz.svitlo.ui.theme.TimelineOff
 import com.mishuz.svitlo.ui.theme.TimelineOffOnDark
 import com.mishuz.svitlo.ui.theme.TimelineOn
 import com.mishuz.svitlo.ui.theme.statusColors
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 
 /** The current status of the active address, in a large or a small size. */
@@ -56,10 +57,12 @@ abstract class StatusWidget(private val small: Boolean) : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val books = AddressStore(context.applicationContext.addressDataStore).book
         val initial = books.first()
+        redrawTime.value = System.currentTimeMillis()
         provideContent {
             val book by books.collectAsState(initial)
+            val now by redrawTime.collectAsState()
             val current = LocalContext.current
-            val content = widgetContent(book, System.currentTimeMillis(), small) { resource, args ->
+            val content = widgetContent(book, now, small) { resource, args ->
                 current.getString(resource, *args.toTypedArray())
             }
             WidgetLayout(content, small)
@@ -73,13 +76,37 @@ class SmallStatusWidget : StatusWidget(small = true)
 
 class LargeStatusWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = LargeStatusWidget()
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        syncUpdates(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        syncUpdates(context)
+    }
 }
 
 class SmallStatusWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = SmallStatusWidget()
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        syncUpdates(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        syncUpdates(context)
+    }
 }
 
+// A running widget session only recalculates its content when something it reads changes.
+private val redrawTime = MutableStateFlow(System.currentTimeMillis())
+
 suspend fun updateWidgets(context: Context) {
+    redrawTime.value = System.currentTimeMillis()
     LargeStatusWidget().updateAll(context)
     SmallStatusWidget().updateAll(context)
 }
