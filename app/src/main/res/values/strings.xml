@@ -51,6 +51,11 @@
 
     <string name="add_widget">Додати віджет</string>
     <string name="widget_large">Великий (4×2)</string>
+    <string name="tap_widget_to_add">Торкніться віджета, щоб додати його.</string>
+    <string name="preview_queue">Черга 4.2</string>
+    <string name="preview_address">вул. Прикладна, 3</string>
+    <string name="preview_time">16:00 – 18:00</string>
+    <string name="preview_updated">Оновлено 23.12 14:00</string>
     <string name="widget_small">Малий (2×2)</string>
     <string name="widget_large_description">Поточний стан і наступне відключення</string>
     <string name="widget_small_description">Поточний стан коротко</string>
