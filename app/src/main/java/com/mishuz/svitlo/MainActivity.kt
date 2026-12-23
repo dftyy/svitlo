@@ -1,47 +1,50 @@
 package com.mishuz.svitlo
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.viewModels
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.mishuz.svitlo.data.AddressStore
+import com.mishuz.svitlo.data.OutageApi
+import com.mishuz.svitlo.data.addressDataStore
+import com.mishuz.svitlo.ui.AddressPickViewModel
+import com.mishuz.svitlo.ui.MainViewModel
+import com.mishuz.svitlo.ui.SvitloApp
 import com.mishuz.svitlo.ui.theme.SvitloTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val repository by lazy { AddressStore(applicationContext.addressDataStore) }
+
+    private val mainViewModel: MainViewModel by viewModels {
+        viewModelFactory { initializer { MainViewModel(repository, OutageApi()) } }
+    }
+
+    private val pickViewModel: AddressPickViewModel by viewModels {
+        viewModelFactory { initializer { AddressPickViewModel(repository, OutageApi()) } }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The app has a light theme only, so the system bars always use dark icons.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+        )
         setContent {
             SvitloTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                SvitloApp(mainViewModel, pickViewModel)
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SvitloTheme {
-        Greeting("Android")
+    override fun onStart() {
+        super.onStart()
+        mainViewModel.refresh()
     }
 }

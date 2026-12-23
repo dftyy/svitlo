@@ -1,3 +1,51 @@
 <resources>
-    <string name="app_name">svitlo</string>
+    <string name="app_name">Svitlo</string>
+
+    <string name="active_address">Активна адреса</string>
+    <string name="queue_number">Черга %1$s</string>
+    <string name="retry">Спробувати ще раз</string>
+    <string name="schedule_load_failed">Не вдалося завантажити графік. Перевірте з’єднання.</string>
+    <string name="data_updated">Дані оновлено %1$s</string>
+    <string name="offline_data_from">Немає зв’язку · дані від %1$s</string>
+
+    <string name="power_on">Світло є</string>
+    <string name="power_off">Світла нема</string>
+    <string name="next_outage">Наступне відключення</string>
+    <string name="next_outage_on">Наступне відключення %1$s</string>
+    <string name="no_outages_planned">Відключень за графіком немає</string>
+    <string name="power_returns_at">Світло буде о</string>
+    <string name="return_unknown">Час відновлення невідомий</string>
+
+    <string name="region_emergency_title">Екстрені відключення в області</string>
+    <string name="region_emergency_text">Графіки відключень наразі не діють.</string>
+    <string name="schedule_inactive_title">Графік наразі не діє</string>
+    <string name="queue_emergency_text">Діє екстрене відключення.</string>
+    <string name="emergency_title">Аварійне відключення</string>
+    <string name="emergency_estimated_end">Орієнтовне завершення робіт: %1$s</string>
+    <string name="planned_title">Планове відключення</string>
+    <string name="planned_period">З %1$s по %2$s</string>
+    <string name="no_schedule_title">Графіка немає</string>
+    <string name="no_schedule_text">Для цієї адреси графік не знайдено.</string>
+
+    <string name="today">Сьогодні</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="without_power">Без світла</string>
+    <string name="no_outages_day">Без відключень</string>
+    <string name="timeline_description">Шкала доби з періодами без світла</string>
+
+    <string name="new_address">Нова адреса</string>
+    <string name="fill_in_order">Заповніть поля по черзі.</string>
+    <string name="region">Область</string>
+    <string name="city">Населений пункт</string>
+    <string name="street">Вулиця</string>
+    <string name="house">Будинок</string>
+    <string name="load_failed">Не вдалося завантажити список.</string>
+    <string name="save_address">Зберегти адресу</string>
+
+    <string name="my_addresses">Мої адреси</string>
+    <string name="widgets_show_active">Віджети показують активну адресу.</string>
+    <string name="add_address">Додати адресу</string>
+    <string name="delete">Видалити</string>
+    <string name="delete_address_question">Видалити адресу?</string>
+    <string name="cancel">Скасувати</string>
 </resources>

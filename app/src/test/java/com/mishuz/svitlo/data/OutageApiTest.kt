@@ -16,7 +16,7 @@ class OutageApiTest {
             """{"queues":[]}"""
         }
 
-        api.search(Address(regionId = 5, city = "м. A", street = "B&C", house = "3/1"))
+        api.searchResponse(Address(regionId = 5, city = "м. A", street = "B&C", house = "3/1"))
 
         assertEquals(
             "https://energy.uz.gov.ua/api/outages/search" +

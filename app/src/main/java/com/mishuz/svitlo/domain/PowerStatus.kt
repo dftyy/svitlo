@@ -2,6 +2,7 @@ package com.mishuz.svitlo.domain
 
 import com.mishuz.svitlo.data.OutageQueue
 import com.mishuz.svitlo.data.SearchResult
+import com.mishuz.svitlo.data.TimeRange
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -57,14 +58,24 @@ fun powerStatus(
     return PowerStatus.Off(until = next.end.takeIf { it < horizon })
 }
 
+/** The scheduled periods without power for the day that is [dayOffset] days after [now]. */
+fun rangesOn(
+    queue: OutageQueue,
+    dayOffset: Int,
+    now: Long,
+    timeZone: TimeZone = TimeZone.getDefault(),
+): List<TimeRange> {
+    val day = Calendar.getInstance(timeZone).apply {
+        timeInMillis = now
+        add(Calendar.DAY_OF_YEAR, dayOffset)
+    }.get(Calendar.DAY_OF_WEEK)
+    return queue.schedule[day].orEmpty().sortedBy { it.startMinute }
+}
+
 /** Outages that have not ended by [now], with touching and overlapping periods joined. */
 private fun upcomingOutages(queue: OutageQueue, now: Long, timeZone: TimeZone): List<Outage> {
     val outages = (0 until DAYS_AHEAD).flatMap { offset ->
-        val day = Calendar.getInstance(timeZone).apply {
-            timeInMillis = now
-            add(Calendar.DAY_OF_YEAR, offset)
-        }.get(Calendar.DAY_OF_WEEK)
-        queue.schedule[day].orEmpty().map {
+        rangesOn(queue, offset, now, timeZone).map {
             Outage(
                 start = timeAt(now, timeZone, offset, it.startMinute),
                 end = timeAt(now, timeZone, offset, it.endMinute),

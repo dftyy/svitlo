@@ -4,6 +4,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONException
@@ -12,7 +13,10 @@ import org.json.JSONException
  * Client for the outage site. Every request throws [IOException] when there is no connection
  * or the response cannot be read.
  */
-class OutageApi(private val fetch: (url: String) -> String = ::httpGet) {
+class OutageApi(
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val fetch: (url: String) -> String = ::httpGet,
+) {
 
     suspend fun regions(): List<Region> =
         get("regions", emptyList(), OutageParser::parseRegions)
@@ -30,7 +34,8 @@ class OutageApi(private val fetch: (url: String) -> String = ::httpGet) {
             OutageParser::parseNames,
         )
 
-    suspend fun search(address: Address): SearchResult =
+    /** The response body, checked to be readable, so that it can be saved for later. */
+    suspend fun searchResponse(address: Address): String =
         get(
             "search",
             listOf(
@@ -40,14 +45,13 @@ class OutageApi(private val fetch: (url: String) -> String = ::httpGet) {
                 "street" to address.street,
                 "house" to address.house,
             ),
-            OutageParser::parseSearch,
-        )
+        ) { body -> body.also(OutageParser::parseSearch) }
 
     private suspend fun <T> get(
         path: String,
         params: List<Pair<String, String>>,
         parse: (String) -> T,
-    ): T = withContext(Dispatchers.IO) {
+    ): T = withContext(dispatcher) {
         val query = params.joinToString("&") { (name, value) ->
             "$name=${URLEncoder.encode(value, "UTF-8")}"
         }

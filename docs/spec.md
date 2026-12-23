@@ -7,9 +7,15 @@ An Android app with a home screen widget that shows the current electricity outa
 1. Before adding a widget, the user chooses an address in the app: region, locality, street and house number, using the [requests](#requests) below.
 2. The app saves the address to persistent storage.
 3. The user can then add a widget.
-4. The user can change the saved address or add a new one in the app.
+4. The user can change the saved address, add a new one or delete one in the app.
 
 Several addresses can be saved, but only one is active, and all widgets show it.
+
+## Main screen
+
+Shows the active address, its queue number, the power status or message, today's timeline, today's and tomorrow's outages, and when the data was fetched. The schedule is hidden while it is not in effect.
+
+The app uses the light style only and the system font.
 
 ## Updates
 
