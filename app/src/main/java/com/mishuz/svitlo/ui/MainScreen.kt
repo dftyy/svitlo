@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +44,9 @@ import com.mishuz.svitlo.domain.PowerStatus
 import com.mishuz.svitlo.domain.powerStatus
 import com.mishuz.svitlo.domain.rangesOn
 import com.mishuz.svitlo.ui.theme.SvitloTheme
+import com.mishuz.svitlo.ui.theme.TimelineNow
+import com.mishuz.svitlo.ui.theme.TimelineOff
+import com.mishuz.svitlo.ui.theme.TimelineOn
 import com.mishuz.svitlo.ui.theme.statusColors
 import java.util.Calendar
 import java.util.TimeZone
@@ -309,9 +311,6 @@ private fun Timeline(ranges: List<TimeRange>, now: Long) {
     val description = stringResource(R.string.timeline_description)
     val calendar = Calendar.getInstance().apply { timeInMillis = now }
     val nowMinute = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
-    val onColor = Color(0xFFBFE6CC)
-    val offColor = Color(0xFF3B4252)
-    val nowColor = Color(0xFFC2410C)
     Canvas(
         Modifier
             .fillMaxWidth()
@@ -319,17 +318,17 @@ private fun Timeline(ranges: List<TimeRange>, now: Long) {
             .clip(RoundedCornerShape(8.dp))
             .semantics { contentDescription = description },
     ) {
-        drawRect(onColor)
+        drawRect(TimelineOn)
         val perMinute = size.width / (24 * 60)
         ranges.forEach {
             drawRect(
-                color = offColor,
+                color = TimelineOff,
                 topLeft = Offset(it.startMinute * perMinute, 0f),
                 size = Size((it.endMinute - it.startMinute) * perMinute, size.height),
             )
         }
         drawRect(
-            color = nowColor,
+            color = TimelineNow,
             topLeft = Offset(nowMinute * perMinute, 0f),
             size = Size(3.dp.toPx(), size.height),
         )

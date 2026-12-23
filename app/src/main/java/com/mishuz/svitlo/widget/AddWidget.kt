@@ -1,13 +1,18 @@
 package com.mishuz.svitlo.widget
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.border
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -36,7 +42,12 @@ import androidx.compose.ui.unit.sp
 import com.mishuz.svitlo.R
 import com.mishuz.svitlo.data.Address
 import com.mishuz.svitlo.data.AddressBook
+import com.mishuz.svitlo.domain.PowerStatus
 import com.mishuz.svitlo.ui.theme.SvitloTheme
+import com.mishuz.svitlo.ui.theme.TimelineNow
+import com.mishuz.svitlo.ui.theme.TimelineOff
+import com.mishuz.svitlo.ui.theme.TimelineOffOnDark
+import com.mishuz.svitlo.ui.theme.TimelineOn
 import com.mishuz.svitlo.ui.theme.statusColors
 
 /** Whether the app can ask the launcher to add a widget: Android 8 and a launcher that allows it. */
@@ -100,7 +111,7 @@ private fun WidgetChoices(
             content = widgetContent(book, now, small = false, strings),
             small = false,
             onClick = onLarge,
-            modifier = Modifier.fillMaxWidth().height(170.dp),
+            modifier = Modifier.fillMaxWidth().height(230.dp),
         )
         Text(stringResource(R.string.widget_large))
 
@@ -176,9 +187,58 @@ private fun WidgetPreview(
 
             if (!small) {
                 Spacer(Modifier.weight(1f))
+                content.timeline?.let {
+                    TimelinePreview(it, onDark = content.status is PowerStatus.Off)
+                }
                 content.footer?.let { Text(it, fontSize = 11.sp, fontWeight = queueWeight) }
             }
         }
+    }
+}
+
+@Composable
+private fun TimelinePreview(timeline: Timeline, onDark: Boolean) {
+    if (!timeline.hasOutages) {
+        Text(stringResource(R.string.today_no_outages), fontSize = 12.sp)
+        return
+    }
+    val offColor = if (onDark) TimelineOffOnDark else TimelineOff
+    Column {
+        Text(stringResource(R.string.today_outages), fontSize = 12.sp)
+        Row(Modifier.fillMaxWidth().height(18.dp), Arrangement.spacedBy(2.dp)) {
+            timeline.hours.forEach { hour ->
+                val shape = RoundedCornerShape(3.dp)
+                val outline =
+                    if (hour.now) Modifier.border(2.dp, TimelineNow, shape) else Modifier
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(shape)
+                        .background(if (hour.off) offColor else TimelineOn)
+                        .then(outline),
+                )
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            listOf("0", "6", "12", "18", "23").forEach { Text(it, fontSize = 10.sp) }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LegendItem(TimelineOn, stringResource(R.string.legend_on))
+            LegendItem(offColor, stringResource(R.string.legend_off))
+            LegendItem(TimelineNow, stringResource(R.string.legend_now))
+        }
+    }
+}
+
+@Composable
+private fun LegendItem(color: Color, label: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).background(color, RoundedCornerShape(2.dp)))
+        Text(" $label", fontSize = 10.sp)
     }
 }
 

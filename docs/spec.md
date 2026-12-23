@@ -40,6 +40,8 @@ Shows:
 - If the power is on: the next outage time interval
 - If the power is off: when the power will return
 
+The larger widget also has today's outages as 24 hourly squares with a legend; the current hour is outlined, and an hour is dark if the power is off for any part of it. A day without outages shows only a short text. It is hidden for emergency messages, when the schedule is not in effect, and when the widget is too short.
+
 If the response reports an emergency or planned outage, or that the schedule is not in effect, the widget shows that message instead of the power status.
 
 ## Design

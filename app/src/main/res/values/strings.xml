@@ -74,4 +74,14 @@
     <string name="widget_inactive_short">Графік не діє</string>
     <string name="widget_inactive_text">Екстрені відключення. Світло можуть вимкнути поза графіком.</string>
     <string name="widget_inactive_short_text">Екстрені відключення</string>
+    <string name="timeline_0" translatable="false">0</string>
+    <string name="timeline_6" translatable="false">6</string>
+    <string name="timeline_12" translatable="false">12</string>
+    <string name="timeline_18" translatable="false">18</string>
+    <string name="timeline_23" translatable="false">23</string>
+    <string name="today_outages">Сьогодні без світла</string>
+    <string name="today_no_outages">Сьогодні без відключень</string>
+    <string name="legend_on">є світло</string>
+    <string name="legend_off">немає</string>
+    <string name="legend_now">зараз</string>
 </resources>

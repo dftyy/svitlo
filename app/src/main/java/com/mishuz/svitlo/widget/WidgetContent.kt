@@ -3,8 +3,10 @@ package com.mishuz.svitlo.widget
 import com.mishuz.svitlo.R
 import com.mishuz.svitlo.data.AddressBook
 import com.mishuz.svitlo.data.OutageParser
+import com.mishuz.svitlo.data.TimeRange
 import com.mishuz.svitlo.domain.PowerStatus
 import com.mishuz.svitlo.domain.powerStatus
+import com.mishuz.svitlo.domain.rangesOn
 import com.mishuz.svitlo.ui.formatDate
 import com.mishuz.svitlo.ui.formatDateTime
 import com.mishuz.svitlo.ui.formatServerTime
@@ -14,6 +16,14 @@ import java.util.Calendar
 
 /** Reads a string resource with its arguments. */
 typealias Strings = (id: Int, args: List<Any>) -> String
+
+/** One hour of today on the large widget. */
+data class Hour(val off: Boolean, val now: Boolean)
+
+/** Today's outages by the hour. */
+data class Timeline(val hours: List<Hour>) {
+    val hasOutages: Boolean get() = hours.any { it.off }
+}
 
 /** The texts of a widget. [status] also chooses its colors. */
 data class WidgetContent(
@@ -26,6 +36,8 @@ data class WidgetContent(
     val address: String? = null,
     val footer: String? = null,
     val offline: Boolean = false,
+    /** For the large widget. Null when the schedule is not shown. */
+    val timeline: Timeline? = null,
 )
 
 /** What a widget shows for the active address at [now]. */
@@ -122,7 +134,34 @@ fun widgetContent(book: AddressBook, now: Long, small: Boolean, strings: Strings
         PowerStatus.NoSchedule -> WidgetContent(status, text(R.string.no_schedule_title))
     }
 
-    return content.copy(queue = header, address = address, footer = footer, offline = entry.failed)
+    val scheduleApplies = status is PowerStatus.On ||
+        status is PowerStatus.Off ||
+        status is PowerStatus.AddressPlanned
+    val timeline = result.queues.firstOrNull()
+        ?.takeIf { !small && scheduleApplies }
+        ?.let { timeline(rangesOn(it, 0, now), now) }
+
+    return content.copy(
+        queue = header,
+        address = address,
+        footer = footer,
+        offline = entry.failed,
+        timeline = timeline,
+    )
+}
+
+/** An hour is off when power is off for any part of it. */
+private fun timeline(ranges: List<TimeRange>, now: Long): Timeline {
+    val current = Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)
+    return Timeline(
+        List(24) { hour ->
+            val start = hour * 60
+            Hour(
+                off = ranges.any { it.startMinute < start + 60 && it.endMinute > start },
+                now = hour == current,
+            )
+        },
+    )
 }
 
 private fun onContent(

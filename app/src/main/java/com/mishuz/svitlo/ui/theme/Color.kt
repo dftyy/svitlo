@@ -9,6 +9,14 @@ val Gray = Color(0xFF565D6B)
 val Mist = Color(0xFFF6F7F9)
 val MistDark = Color(0xFFE4E8F0)
 
+// The day timeline, in the app and the large widget.
+val TimelineOn = Color(0xFFBFE6CC)
+val TimelineOff = Color(0xFF3B4252)
+
+/** For the dark "power off" background, where [TimelineOff] would not be seen. */
+val TimelineOffOnDark = Color(0xFF151922)
+val TimelineNow = Color(0xFFC2410C)
+
 data class StatusColors(val background: Color, val content: Color)
 
 fun statusColors(status: PowerStatus): StatusColors = when (status) {

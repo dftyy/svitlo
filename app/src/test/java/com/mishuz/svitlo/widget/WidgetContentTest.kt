@@ -8,6 +8,7 @@ import java.util.Calendar
 import java.util.GregorianCalendar
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -84,6 +85,27 @@ class WidgetContentTest {
 
         assertEquals(PowerStatus.AddressEmergency("2026-12-23 19:00"), content.status)
         assertEquals("${R.string.emergency_estimated_end}|23.12 19:00", content.message)
+    }
+
+    @Test
+    fun timelineMarksOutageHoursAndCurrentHour() {
+        val timeline = content(book(schedule), at(23, 14)).timeline!!
+
+        assertEquals(24, timeline.hours.size)
+        assertEquals(listOf(14), timeline.hours.indices.filter { timeline.hours[it].now })
+        assertEquals(listOf(16, 17), timeline.hours.indices.filter { timeline.hours[it].off })
+        assertTrue(timeline.hasOutages)
+    }
+
+    @Test
+    fun timelineIsOnlyInLargeWidgetWithValidSchedule() {
+        assertNull(content(book(schedule), at(23, 14), small = true).timeline)
+        assertNull(
+            content(
+                book("""{"queues":[{"number":"4.2","schedule":{}}],"region_emergency":true}"""),
+                at(23, 14),
+            ).timeline,
+        )
     }
 
     @Test
