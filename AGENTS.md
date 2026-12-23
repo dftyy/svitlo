@@ -10,6 +10,7 @@ Documentation and design live in [`docs/`](docs/); start with [`docs/spec.md`](d
 
 ## Rules
 
+- Before editing any file, describe the implementation plan and wait for the user's approval. Make changes only after they approve.
 - Do not add a new project dependency without the user's permission.
 - Do not write keys or passwords into code or git.
 - If you are not sure about a change, ask the user instead of deciding yourself.
