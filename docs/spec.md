@@ -23,6 +23,8 @@ The app supports different widget types.
 
 ### Current status widget
 
+Comes in two sizes. The small (2×2) one shows the queue number, the status and the next time; the larger one also shows the street and the time of the last update.
+
 Shows:
 
 - Queue number (`queues[0].number`); if an address has several queues, only the first is used
@@ -31,6 +33,10 @@ Shows:
 - If the power is off: when the power will return
 
 If the response reports an emergency or planned outage, or that the schedule is not in effect, the widget shows that message instead of the power status.
+
+## Design
+
+The chosen style is **A** (light). Mockups of the app screens and widget states are in [`design/project/`](design/project/). The widget uses the system font.
 
 ## Data source
 

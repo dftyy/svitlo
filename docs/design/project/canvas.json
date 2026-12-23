@@ -1,0 +1,176 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T18:00:00Z"
+ },
+ "title": "Svitlo app design samples",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Головний екран"
+  },
+  "AddressPick.dc.html": {
+   "x": 0,
+   "y": 1200,
+   "w": 390,
+   "h": 844,
+   "title": "Вибір адреси"
+  },
+  "AddressList.dc.html": {
+   "x": 470,
+   "y": 1200,
+   "w": 390,
+   "h": 844,
+   "title": "Мої адреси"
+  },
+  "WidgetOn.dc.html": {
+   "x": 0,
+   "y": 2400,
+   "w": 360,
+   "h": 180,
+   "title": "Світло є"
+  },
+  "WidgetOff.dc.html": {
+   "x": 440,
+   "y": 2400,
+   "w": 360,
+   "h": 180,
+   "title": "Світла нема"
+  },
+  "WidgetTomorrow.dc.html": {
+   "x": 880,
+   "y": 2400,
+   "w": 360,
+   "h": 180,
+   "title": "Наступне — завтра"
+  },
+  "WidgetEmergency.dc.html": {
+   "x": 0,
+   "y": 2700,
+   "w": 360,
+   "h": 180,
+   "title": "Аварійне"
+  },
+  "WidgetPlanned.dc.html": {
+   "x": 440,
+   "y": 2700,
+   "w": 360,
+   "h": 180,
+   "title": "Планове"
+  },
+  "WidgetInactive.dc.html": {
+   "x": 880,
+   "y": 2700,
+   "w": 360,
+   "h": 180,
+   "title": "Графік не діє"
+  },
+  "WidgetOffline.dc.html": {
+   "x": 0,
+   "y": 3000,
+   "w": 360,
+   "h": 180,
+   "title": "Без зв’язку"
+  },
+  "SmallOn.dc.html": {
+   "x": 0,
+   "y": 3700,
+   "w": 170,
+   "h": 170,
+   "title": "Світло є"
+  },
+  "SmallOff.dc.html": {
+   "x": 250,
+   "y": 3700,
+   "w": 170,
+   "h": 170,
+   "title": "Світла нема"
+  },
+  "SmallTomorrow.dc.html": {
+   "x": 500,
+   "y": 3700,
+   "w": 170,
+   "h": 170,
+   "title": "Наступне завтра"
+  },
+  "SmallEmergency.dc.html": {
+   "x": 750,
+   "y": 3700,
+   "w": 170,
+   "h": 170,
+   "title": "Аварійне"
+  },
+  "SmallPlanned.dc.html": {
+   "x": 0,
+   "y": 3990,
+   "w": 170,
+   "h": 170,
+   "title": "Планове"
+  },
+  "SmallInactive.dc.html": {
+   "x": 250,
+   "y": 3990,
+   "w": 170,
+   "h": 170,
+   "title": "Графік не діє"
+  },
+  "SmallOffline.dc.html": {
+   "x": 500,
+   "y": 3990,
+   "w": 170,
+   "h": 170,
+   "title": "Без зв’язку"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "AddressPick.dc.html",
+  "AddressList.dc.html",
+  "WidgetOn.dc.html",
+  "WidgetOff.dc.html",
+  "WidgetTomorrow.dc.html",
+  "WidgetEmergency.dc.html",
+  "WidgetPlanned.dc.html",
+  "WidgetInactive.dc.html",
+  "WidgetOffline.dc.html",
+  "SmallOn.dc.html",
+  "SmallOff.dc.html",
+  "SmallTomorrow.dc.html",
+  "SmallEmergency.dc.html",
+  "SmallPlanned.dc.html",
+  "SmallInactive.dc.html",
+  "SmallOffline.dc.html"
+ ],
+ "notes": {
+  "address": {
+   "x": 0,
+   "y": 940,
+   "kind": "title1",
+   "text": "Адреси",
+   "maxW": 860
+  },
+  "widget": {
+   "x": 0,
+   "y": 2140,
+   "kind": "title1",
+   "text": "Віджет «Поточний стан»",
+   "maxW": 1220
+  },
+  "small": {
+   "x": 0,
+   "y": 3440,
+   "kind": "title1",
+   "text": "Малий віджет 2×2",
+   "maxW": 1010
+  }
+ },
+ "designSystems": []
+}
