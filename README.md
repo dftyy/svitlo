@@ -2,7 +2,14 @@
 
 An Android app with home screen widgets that show the electricity outage schedule for your address, so you don't need to open a browser. The data comes from [energy.uz.gov.ua](https://energy.uz.gov.ua/outages), so only addresses listed there work. The app's interface is in Ukrainian.
 
-This guide builds the **debug** version and installs it on your own phone. A release version needs a signing key, which is not set up.
+You can download a ready APK or build it yourself. Both are the **debug** version; a release version needs a signing key, which is not set up.
+
+## Download the APK
+
+1. On the phone, open the [latest release](https://github.com/dftyy/svitlo/releases/latest) and download `svitlo-<version>.apk`.
+2. Open the file and follow [By copying the file](#by-copying-the-file) from step 2.
+
+Then continue with [Choose your address](#3-choose-your-address). The rest of this guide is for building the app yourself.
 
 ## What you need
 
@@ -30,7 +37,7 @@ Get the project folder onto your computer, for example with `git clone`.
    ./gradlew assembleDebug      # on Windows: gradlew.bat assembleDebug
    ```
 
-Either way, the app file is `app/build/outputs/apk/debug/app-debug.apk`.
+Either way, the app file is `app/build/outputs/apk/debug/svitlo-1.0.apk`. The number in the name is the app version.
 
 ## 2. Install it on the phone
 
@@ -55,14 +62,14 @@ Menu names and layouts differ between phone makers. The pictures come from an An
 
      ```sh
      adb devices                                                  # your phone should be listed as "device"
-     adb install -r app/build/outputs/apk/debug/app-debug.apk
+     adb install -r app/build/outputs/apk/debug/svitlo-1.0.apk
      ```
 
 You can turn **USB debugging** off afterwards.
 
 ### By copying the file
 
-1. Copy `app-debug.apk` to the phone (cable, cloud drive or a message to yourself).
+1. Copy `svitlo-1.0.apk` to the phone (cable, cloud drive or a message to yourself).
 2. Open it on the phone.
 3. When asked, allow the app you opened it from to **install unknown apps**, then tap **Install**. Google Play Protect may warn about an unknown developer.
 
@@ -97,7 +104,7 @@ Get the new code, build again and install over the old app. Your saved addresses
 | --- | --- |
 | `adb devices` shows nothing | Try another cable or USB port, and check that USB debugging is on. On Windows you may need the phone maker's USB driver. |
 | `adb devices` shows `unauthorized` | Unlock the phone and allow USB debugging in the dialog. |
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed app was built on another computer. Uninstall it, then install again. This removes the saved addresses. |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` or «App not installed» | The installed app was built on another computer than the new file. Uninstall it, then install again. This removes the saved addresses. |
 | The build cannot find the SDK | See step 1 of option B. |
 | The widget updates late | Android delays background work to save battery. In the phone's settings for Svitlo, set battery use to **Unrestricted**, if your phone has that option. |
 | «Не вдалося завантажити» or old data | Check the internet connection. The site may also be unavailable. |

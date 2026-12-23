@@ -36,6 +36,15 @@ android {
     }
 }
 
+androidComponents {
+    // The APK that is shared for installing on a phone, named like svitlo-1.0.apk.
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.outputs.forEach { output ->
+            output.outputFileName.set(output.versionName.map { "svitlo-$it.apk" })
+        }
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
