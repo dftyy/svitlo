@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 Svitlo is an Android app (`com.mishuz.svitlo`) that provides a home screen widget with the current electricity outage schedule, so users don't need to open a browser to check it.
 
-Documentation and design live in [`docs/`](docs/); start with [`docs/spec.md`](docs/spec.md).
+Documentation and design live in [`docs/`](docs/); start with [`docs/spec.md`](docs/spec.md). The implementation plan is in [`docs/plan.md`](docs/plan.md).
 
 ## Rules
 

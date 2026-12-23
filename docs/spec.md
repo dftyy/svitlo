@@ -13,7 +13,7 @@ Several addresses can be saved, but only one is active, and all widgets show it.
 
 ## Updates
 
-The widget sends the `search` request every N (interval to be defined).
+The widget sends the `search` request every 30 minutes.
 
 Without a connection, the widget keeps showing the last saved schedule, with the time it was updated.
 
