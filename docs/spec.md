@@ -1,0 +1,92 @@
+# Svitlo
+
+An Android app with a home screen widget that shows the current electricity outage schedule, so you don't need to open a browser to check it.
+
+## Address setup
+
+1. Before adding a widget, the user chooses an address in the app: region, locality, street and house number, using the [requests](#requests) below.
+2. The app saves the address to persistent storage.
+3. The user can then add a widget.
+4. The user can change the saved address or add a new one in the app.
+
+Several addresses can be saved, but only one is active, and all widgets show it.
+
+## Updates
+
+The widget sends the `search` request every N (interval to be defined).
+
+Without a connection, the widget keeps showing the last saved schedule, with the time it was updated.
+
+## Widgets
+
+The app supports different widget types.
+
+### Current status widget
+
+Shows:
+
+- Queue number (`queues[0].number`); if an address has several queues, only the first is used
+- Current status: **Світло є** (power on) or **Світла нема** (power off)
+- If the power is on: the next outage time interval
+- If the power is off: when the power will return
+
+If the response reports an emergency or planned outage, or that the schedule is not in effect, the widget shows that message instead of the power status.
+
+## Data source
+
+[https://energy.uz.gov.ua/outages](https://energy.uz.gov.ua/outages)
+
+The site is run by Ukrzaliznytsia as a distribution system operator.
+
+This is not a documented public API and may change without notice. The site's `robots.txt` disallows automated crawlers from `/api/`.
+
+### Requests
+
+All requests are `GET`, with base URL `https://energy.uz.gov.ua`. Parameter values must be URL-encoded. The user selects an address step by step:
+
+| Path | Parameters | Response |
+| --- | --- | --- |
+| `/api/outages/regions` | none | `[{ "id": 5, "name": "Волинська" }]` |
+| `/api/outages/cities` | `region_id` | array of locality names |
+| `/api/outages/streets` | `region_id`, `city` | array of street names |
+| `/api/outages/houses` | `region_id`, `city`, `street` | array of house numbers (strings) |
+| `/api/outages/search` | `type`, `region_id`, `city`, `street`, `house` | schedule for the address |
+
+The site's `type` filter offers all, GPV (hourly outage schedule), planned and emergency; `type=all` returns everything.
+
+### Search response
+
+Example, shortened to the main fields:
+
+```json
+{
+  "status": "queue_planned",
+  "address_type": "gpv",
+  "address_status": null,
+  "queue_status": "queue_planned",
+  "region_emergency": false,
+  "queues": [
+    {
+      "number": "4.2",
+      "outage_type": "planned",
+      "schedule": {
+        "monday": ["15:00-18:30"],
+        "tuesday": ["12:00-15:30"]
+      },
+      "updated_at": "2026-12-20T21:45:56.000000Z",
+      "rem": null
+    }
+  ]
+}
+```
+
+### How the site reads the response
+
+Taken from the site's script; only the case above has been seen in a real response.
+
+- `schedule` maps a weekday name to the periods **without** power. The site shows today and tomorrow, in half-hour steps. An end time of `00:00` means the end of the day.
+- `queues` is a list, so an address may have more than one queue. The site treats queues with a non-null `rem` separately, showing a message and link instead of a grid.
+- `region_emergency: true`: emergency outages across the region, schedules are not in effect.
+- `queue_status: "queue_emergency"`: the schedule is not active because of an emergency outage.
+- `address_status: "address_emergency"`: emergency outage at the address; see `outage_end` and `until_restored`.
+- `address_status: "address_planned"`: planned outage at the address, from `outage_start` to `outage_end`.
