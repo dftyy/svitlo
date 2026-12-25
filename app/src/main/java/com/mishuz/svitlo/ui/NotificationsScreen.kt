@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mishuz.svitlo.R
 import com.mishuz.svitlo.data.NotificationSettings
+import com.mishuz.svitlo.ui.theme.LocalDarkTheme
 import com.mishuz.svitlo.ui.theme.SvitloTheme
 import com.mishuz.svitlo.ui.theme.statusColors
 import com.mishuz.svitlo.domain.PowerStatus
@@ -172,7 +173,7 @@ private fun SwitchRow(title: Int, hint: Int, checked: Boolean, onChange: (Boolea
 
 @Composable
 private fun Warning(text: Int, onOpenSettings: () -> Unit) {
-    val colors = statusColors(PowerStatus.NoSchedule)
+    val colors = statusColors(PowerStatus.NoSchedule, LocalDarkTheme.current)
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),

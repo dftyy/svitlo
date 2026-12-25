@@ -56,6 +56,12 @@
     <string name="notice_return_text">За графіком з %1$s</string>
     <string name="notice_offline">%1$s · дані від %2$s</string>
 
+    <string name="settings">Налаштування</string>
+    <string name="theme">Тема</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="theme_system">Як у системі</string>
+
     <string name="today">Сьогодні</string>
     <string name="tomorrow">Завтра</string>
     <string name="without_power">Без світла</string>
