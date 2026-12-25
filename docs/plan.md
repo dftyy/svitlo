@@ -8,6 +8,7 @@ Behavior is described in [`spec.md`](spec.md).
 2. **Address setup:** screens for choosing, saving and switching addresses.
 3. **Widgets:** the large and small (2×2) current status widgets with all their states.
 4. **Background updates:** periodic requests, status changes at outage times, and the no connection case.
+5. **Notifications:** the settings screen, then alarms that send warnings before outages and, if chosen, when power returns.
 
 ## Dependencies
 
