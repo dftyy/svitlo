@@ -32,12 +32,12 @@ The app can warn the user before a scheduled outage. The settings are on a separ
 | Setting | Values | Default |
 | --- | --- | --- |
 | Notifications | on / off | off |
-| Minutes before an outage | 10, 15, 30, 60 or a custom value from 5 to 180 | 30 |
+| Minutes before an outage | 5 to 180 in steps of 5, set with − and +, with quick choices 10, 15, 30 and 60 | 30 |
 | Notify when power returns | on / off | off |
 | Quiet hours | on / off | off |
 | Quiet hours start and end | any two different times; may cross midnight | 23:00–07:00 |
 
-The other settings are shown when notifications are on, and the start and end times when quiet hours are also on.
+The other settings are shown when notifications are on, and the start and end times when quiet hours are also on. A start or end time is chosen in a popup with a 24-hour clock.
 
 - Warnings are for the active address only.
 - One warning is sent per outage. Touching periods count as one outage, also across midnight.

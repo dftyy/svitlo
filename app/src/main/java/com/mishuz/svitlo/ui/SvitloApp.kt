@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.mishuz.svitlo.data.NotificationSettings
 
 private enum class Screen { MAIN, ADDRESSES, NEW_ADDRESS, NOTIFICATIONS }
 
@@ -20,12 +21,14 @@ private enum class Screen { MAIN, ADDRESSES, NEW_ADDRESS, NOTIFICATIONS }
 fun SvitloApp(
     mainViewModel: MainViewModel,
     pickViewModel: AddressPickViewModel,
+    notificationsViewModel: NotificationsViewModel,
     onAddWidget: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
     val main by mainViewModel.state.collectAsState()
     val book = main.book
+    val notifications by notificationsViewModel.settings.collectAsState()
 
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         val content = Modifier.padding(innerPadding).imePadding()
@@ -46,6 +49,7 @@ fun SvitloApp(
                 onOpenAddresses = { screen = Screen.ADDRESSES },
                 onRefresh = mainViewModel::refresh,
                 onAddWidget = onAddWidget,
+                notifications = notifications ?: NotificationSettings(),
                 onOpenNotifications = { screen = Screen.NOTIFICATIONS },
                 modifier = content,
             )
@@ -61,7 +65,7 @@ fun SvitloApp(
                 modifier = content,
             )
 
-            Screen.NOTIFICATIONS -> NotificationsScreen(modifier = content)
+            Screen.NOTIFICATIONS -> NotificationsScreen(notificationsViewModel, modifier = content)
 
             Screen.NEW_ADDRESS -> {
                 val pick by pickViewModel.state.collectAsState()

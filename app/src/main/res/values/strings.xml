@@ -29,6 +29,24 @@
 
     <string name="notifications">Сповіщення</string>
     <string name="notifications_off">Вимкнено</string>
+    <string name="notifications_before">За %1$d хв до відключення</string>
+    <string name="notifications_hint">Попереджати перед відключенням</string>
+    <string name="warn_before">Попередити за</string>
+    <string name="minutes_short">%1$d хв</string>
+    <string name="decrease_minutes">Зменшити на 5 хвилин</string>
+    <string name="increase_minutes">Збільшити на 5 хвилин</string>
+    <string name="power_return">Коли світло повернеться</string>
+    <string name="power_return_hint">Окреме сповіщення</string>
+    <string name="quiet_hours">Тихі години</string>
+    <string name="quiet_hours_hint">Без сповіщень у цей час</string>
+    <string name="quiet_from">З</string>
+    <string name="quiet_to">До</string>
+    <string name="quiet_start_title">Початок тихих годин</string>
+    <string name="quiet_end_title">Кінець тихих годин</string>
+    <string name="ok">OK</string>
+    <string name="notifications_blocked">Сповіщення заблоковані в налаштуваннях Android.</string>
+    <string name="exact_alarms_blocked">Точний час не дозволено, тому сповіщення можуть запізнюватися.</string>
+    <string name="open_settings">Відкрити налаштування</string>
 
     <string name="today">Сьогодні</string>
     <string name="tomorrow">Завтра</string>

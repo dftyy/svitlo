@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mishuz.svitlo.R
 import com.mishuz.svitlo.data.Address
+import com.mishuz.svitlo.data.NotificationSettings
 import com.mishuz.svitlo.data.OutageParser
 import com.mishuz.svitlo.data.SavedAddress
 import com.mishuz.svitlo.data.TimeRange
@@ -63,6 +64,7 @@ fun MainScreen(
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
     onAddWidget: (() -> Unit)?,
+    notifications: NotificationSettings,
     onOpenNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,6 +84,7 @@ fun MainScreen(
         onOpenAddresses = onOpenAddresses,
         onRefresh = onRefresh,
         onAddWidget = onAddWidget,
+        notifications = notifications,
         onOpenNotifications = onOpenNotifications,
         modifier = modifier,
     )
@@ -96,6 +99,7 @@ private fun MainContent(
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
     onAddWidget: (() -> Unit)?,
+    notifications: NotificationSettings,
     onOpenNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -133,7 +137,7 @@ private fun MainContent(
             }
         }
 
-        NotificationsRow(onClick = onOpenNotifications)
+        NotificationsRow(notifications, onClick = onOpenNotifications)
 
         if (result == null) {
             if (refreshing) {
@@ -180,7 +184,11 @@ private fun MainContent(
 }
 
 @Composable
-private fun NotificationsRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun NotificationsRow(
+    settings: NotificationSettings,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
@@ -190,7 +198,13 @@ private fun NotificationsRow(onClick: () -> Unit, modifier: Modifier = Modifier)
             Icon(painterResource(R.drawable.ic_notifications), contentDescription = null)
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.notifications), fontWeight = FontWeight.SemiBold)
-                SecondaryText(stringResource(R.string.notifications_off))
+                SecondaryText(
+                    if (settings.enabled) {
+                        stringResource(R.string.notifications_before, settings.leadMinutes)
+                    } else {
+                        stringResource(R.string.notifications_off)
+                    },
+                )
             }
             Text("›", fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics {})
         }
@@ -201,7 +215,7 @@ private fun NotificationsRow(onClick: () -> Unit, modifier: Modifier = Modifier)
 @Composable
 private fun NotificationsRowPreview() {
     SvitloTheme {
-        NotificationsRow(onClick = {})
+        NotificationsRow(NotificationSettings(enabled = true), onClick = {})
     }
 }
 
@@ -393,6 +407,7 @@ private fun MainContentPreview() {
             onOpenAddresses = {},
             onRefresh = {},
             onAddWidget = {},
+            notifications = NotificationSettings(),
             onOpenNotifications = {},
         )
     }

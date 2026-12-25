@@ -16,10 +16,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.mishuz.svitlo.data.AddressStore
+import com.mishuz.svitlo.data.NotificationSettingsStore
 import com.mishuz.svitlo.data.OutageApi
 import com.mishuz.svitlo.data.addressDataStore
+import com.mishuz.svitlo.data.notificationDataStore
 import com.mishuz.svitlo.ui.AddressPickViewModel
 import com.mishuz.svitlo.ui.MainViewModel
+import com.mishuz.svitlo.ui.NotificationsViewModel
 import com.mishuz.svitlo.ui.SvitloApp
 import com.mishuz.svitlo.ui.theme.SvitloTheme
 import com.mishuz.svitlo.widget.AddWidgetSheet
@@ -38,6 +41,14 @@ class MainActivity : ComponentActivity() {
 
     private val pickViewModel: AddressPickViewModel by viewModels {
         viewModelFactory { initializer { AddressPickViewModel(repository, OutageApi()) } }
+    }
+
+    private val notificationsViewModel: NotificationsViewModel by viewModels {
+        viewModelFactory {
+            initializer {
+                NotificationsViewModel(NotificationSettingsStore(applicationContext.notificationDataStore))
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,6 +71,7 @@ class MainActivity : ComponentActivity() {
                 SvitloApp(
                     mainViewModel = mainViewModel,
                     pickViewModel = pickViewModel,
+                    notificationsViewModel = notificationsViewModel,
                     onAddWidget = { choosingWidget = true }.takeIf { canAddWidget },
                 )
                 val main by mainViewModel.state.collectAsState()
