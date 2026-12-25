@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +63,7 @@ fun MainScreen(
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
     onAddWidget: (() -> Unit)?,
+    onOpenNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val entry = state.book?.activeEntry ?: return
@@ -78,6 +82,7 @@ fun MainScreen(
         onOpenAddresses = onOpenAddresses,
         onRefresh = onRefresh,
         onAddWidget = onAddWidget,
+        onOpenNotifications = onOpenNotifications,
         modifier = modifier,
     )
 }
@@ -91,6 +96,7 @@ private fun MainContent(
     onOpenAddresses: () -> Unit,
     onRefresh: () -> Unit,
     onAddWidget: (() -> Unit)?,
+    onOpenNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val result = remember(entry.response) { OutageParser.parseSaved(entry.response) }
@@ -126,6 +132,8 @@ private fun MainContent(
                 Text(addressTitle(entry.address), fontWeight = FontWeight.SemiBold)
             }
         }
+
+        NotificationsRow(onClick = onOpenNotifications)
 
         if (result == null) {
             if (refreshing) {
@@ -168,6 +176,32 @@ private fun MainContent(
                 Text(stringResource(R.string.add_widget))
             }
         }
+    }
+}
+
+@Composable
+private fun NotificationsRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_notifications), contentDescription = null)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.notifications), fontWeight = FontWeight.SemiBold)
+                SecondaryText(stringResource(R.string.notifications_off))
+            }
+            Text("›", fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics {})
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun NotificationsRowPreview() {
+    SvitloTheme {
+        NotificationsRow(onClick = {})
     }
 }
 
@@ -359,6 +393,7 @@ private fun MainContentPreview() {
             onOpenAddresses = {},
             onRefresh = {},
             onAddWidget = {},
+            onOpenNotifications = {},
         )
     }
 }

@@ -27,6 +27,9 @@
     <string name="no_schedule_title">Графіка немає</string>
     <string name="no_schedule_text">Для цієї адреси графік не знайдено.</string>
 
+    <string name="notifications">Сповіщення</string>
+    <string name="notifications_off">Вимкнено</string>
+
     <string name="today">Сьогодні</string>
     <string name="tomorrow">Завтра</string>
     <string name="without_power">Без світла</string>
