@@ -10,10 +10,10 @@ import java.util.TimeZone
 data class Outage(val start: Long, val end: Long)
 
 sealed interface PowerStatus {
-    /** Power is on. [nextOutage] is null when the schedule has no outages. */
+    /** Power is on. [nextOutage] is null when there are no more outages today or tomorrow. */
     data class On(val nextOutage: Outage?) : PowerStatus
 
-    /** Power is off. [until] is null when the schedule never turns it back on. */
+    /** Power is off. [until] is null when it does not come back before the end of tomorrow. */
     data class Off(val until: Long?) : PowerStatus
 
     data object RegionEmergency : PowerStatus
@@ -27,8 +27,8 @@ sealed interface PowerStatus {
     data object NoSchedule : PowerStatus
 }
 
-// Today and the next seven days, so a weekly outage that has just passed is found again.
-private const val DAYS_AHEAD = 8
+// Today and tomorrow, as on the provider's site. The entries of other weekdays may be out of date.
+private const val KNOWN_DAYS = 2
 
 /**
  * The status at [now]. The schedule is read as local time of the device, so [now] and
@@ -54,7 +54,7 @@ fun powerStatus(
     val next = outages.firstOrNull() ?: return PowerStatus.On(nextOutage = null)
     if (next.start > now) return PowerStatus.On(next)
 
-    val horizon = timeAt(now, timeZone, dayOffset = DAYS_AHEAD, minuteOfDay = 0)
+    val horizon = timeAt(now, timeZone, dayOffset = KNOWN_DAYS, minuteOfDay = 0)
     return PowerStatus.Off(until = next.end.takeIf { it < horizon })
 }
 
@@ -74,7 +74,7 @@ fun rangesOn(
 
 /** Outages that have not ended by [now], with touching and overlapping periods joined. */
 private fun upcomingOutages(queue: OutageQueue, now: Long, timeZone: TimeZone): List<Outage> {
-    val outages = (0 until DAYS_AHEAD).flatMap { offset ->
+    val outages = (0 until KNOWN_DAYS).flatMap { offset ->
         rangesOn(queue, offset, now, timeZone).map {
             Outage(
                 start = timeAt(now, timeZone, offset, it.startMinute),

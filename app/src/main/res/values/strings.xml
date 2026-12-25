@@ -12,7 +12,7 @@
     <string name="power_off">Світла нема</string>
     <string name="next_outage">Наступне відключення</string>
     <string name="next_outage_on">Наступне відключення %1$s</string>
-    <string name="no_outages_planned">Відключень за графіком немає</string>
+    <string name="no_outages_planned">Сьогодні й завтра відключень немає</string>
     <string name="power_returns_at">Світло буде о</string>
     <string name="return_unknown">Час відновлення невідомий</string>
 
@@ -99,10 +99,8 @@
     <string name="widget_updated">Оновлено %1$s</string>
     <string name="widget_small_offline">%1$s · дані від %2$s</string>
     <string name="widget_tomorrow_without_power">Завтра без світла</string>
-    <string name="widget_without_power_on">%1$s без світла</string>
     <string name="widget_turns_off">Вимкнуть</string>
     <string name="widget_turns_off_tomorrow">Завтра вимкнуть</string>
-    <string name="widget_turns_off_on">%1$s вимкнуть</string>
     <string name="widget_turns_on_at">Увімкнуть о</string>
     <string name="widget_until">До</string>
     <string name="widget_estimated_until">Орієнтовно до</string>

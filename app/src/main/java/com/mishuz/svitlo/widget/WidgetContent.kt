@@ -177,19 +177,13 @@ private fun onContent(
             headline,
             message = text(R.string.no_outages_planned, emptyArray()),
         )
-    val date = arrayOf<Any>(formatDate(next.start))
-    val label = when {
-        isSameDay(now, next.start) ->
-            text(if (small) R.string.widget_turns_off else R.string.next_outage, emptyArray())
-
-        isSameDay(tomorrowOf(now), next.start) -> text(
+    // The next outage starts today or tomorrow.
+    val label = if (isSameDay(now, next.start)) {
+        text(if (small) R.string.widget_turns_off else R.string.next_outage, emptyArray())
+    } else {
+        text(
             if (small) R.string.widget_turns_off_tomorrow else R.string.widget_tomorrow_without_power,
             emptyArray(),
-        )
-
-        else -> text(
-            if (small) R.string.widget_turns_off_on else R.string.widget_without_power_on,
-            date,
         )
     }
     return WidgetContent(
@@ -223,9 +217,3 @@ private fun offContent(
         value = if (isSameDay(now, until)) formatTime(until) else formatDateTime(until),
     )
 }
-
-private fun tomorrowOf(now: Long): Long =
-    Calendar.getInstance().apply {
-        timeInMillis = now
-        add(Calendar.DAY_OF_YEAR, 1)
-    }.timeInMillis
