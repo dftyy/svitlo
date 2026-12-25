@@ -19,11 +19,37 @@ The app uses the light style only and the system font.
 
 ## Updates
 
-While there is a widget, the app sends the `search` request every 15 minutes, also when it is closed. The widgets are redrawn at every hour and half hour, and when the time or time zone changes. Android may delay background work to save battery, so an update can be late by some minutes.
+While there is a widget or notifications are on, the app sends the `search` request every 15 minutes, also when it is closed. The widgets are redrawn at every hour and half hour, and when the time or time zone changes. Android may delay background work to save battery, so an update can be late by some minutes.
 
 Without a connection, the widget keeps showing the last saved schedule, with the time it was updated.
 
 The schedule is compared with the Android system time, in the time zone set on the device.
+
+## Notifications
+
+The app can warn the user before a scheduled outage. The settings are on a separate screen, opened from the main screen.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| Notifications | on / off | off |
+| Minutes before an outage | 10, 15, 30, 60 or a custom value from 5 to 180 | 30 |
+| Notify when power returns | on / off | off |
+| Quiet hours | on / off | off |
+| Quiet hours start and end | any two different times; may cross midnight | 23:00–07:00 |
+
+The other settings are shown when notifications are on, and the start and end times when quiet hours are also on.
+
+- Warnings are for the active address only.
+- One warning is sent per outage. Touching periods count as one outage, also across midnight.
+- Only today's and tomorrow's schedule is used.
+- If an outage first appears when it is closer than the chosen time, the warning is sent at once.
+- No warnings are sent while the schedule is not in effect.
+- A notification that falls within quiet hours is not sent, also not later.
+- Without a connection, warnings use the last saved schedule and say when it was updated.
+- Notifications are sent at the exact time. This needs a permission in the system settings on newer Android versions; without it they can be late.
+- Tapping a notification opens the app.
+- Turning notifications on asks for the Android permission. If it is refused, or exact timing is not allowed, the screen says so and links to the system settings.
+- Notifications work without a widget and after a phone restart.
 
 ## Widgets
 
