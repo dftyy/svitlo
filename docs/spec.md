@@ -15,7 +15,15 @@ Several addresses can be saved, but only one is active, and all widgets show it.
 
 Shows the active address, its queue number, the power status or message, today's timeline, today's and tomorrow's outages, and when the data was fetched. The schedule is hidden while it is not in effect.
 
-The app uses the light style only and the system font.
+The app uses the system font. A gear button in the header opens the settings.
+
+## Settings
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| Theme | light, dark, as in the system | as in the system |
+
+The theme applies to the app at once and is saved. The widgets always use the light style.
 
 ## Updates
 
@@ -74,7 +82,7 @@ If the response reports an emergency or planned outage, or that the schedule is 
 
 ## Design
 
-The chosen style is **A** (light). Mockups of the app screens and widget states are on the [design canvas](https://claude.ai/artifact/SFWGVy2C1z4SSN4EvQEShm) (private to its owner). The widget uses the system font.
+The chosen style is **A**, with a light and a dark theme for the app. Mockups of the app screens and widget states are on the [design canvas](https://claude.ai/artifact/SFWGVy2C1z4SSN4EvQEShm) (private to its owner). The widget uses the system font.
 
 ## Data source
 

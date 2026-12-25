@@ -98,6 +98,10 @@ If there is no **Додати віджет** button (Android 7, or a home screen
 
 On the main screen, tap **Сповіщення** and turn them on. You can choose how many minutes before an outage to be warned, a notification when power returns, and quiet hours. If the screen shows a yellow warning, tap **Відкрити налаштування** and allow what it asks for.
 
+## 6. Choose a theme
+
+On the main screen, tap the gear and choose **Світла**, **Темна** or **Як у системі**. The widgets stay light.
+
 ## Updating the app
 
 Get the new code, build again and install over the old app. Your saved addresses stay.

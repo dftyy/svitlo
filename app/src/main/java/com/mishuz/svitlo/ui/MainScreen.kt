@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -47,11 +48,10 @@ import com.mishuz.svitlo.data.TimeRange
 import com.mishuz.svitlo.domain.PowerStatus
 import com.mishuz.svitlo.domain.powerStatus
 import com.mishuz.svitlo.domain.rangesOn
+import com.mishuz.svitlo.ui.theme.LocalDarkTheme
 import com.mishuz.svitlo.ui.theme.SvitloTheme
-import com.mishuz.svitlo.ui.theme.TimelineNow
-import com.mishuz.svitlo.ui.theme.TimelineOff
-import com.mishuz.svitlo.ui.theme.TimelineOn
 import com.mishuz.svitlo.ui.theme.statusColors
+import com.mishuz.svitlo.ui.theme.timelineColors
 import java.util.Calendar
 import java.util.TimeZone
 import kotlinx.coroutines.delay
@@ -66,6 +66,7 @@ fun MainScreen(
     onAddWidget: (() -> Unit)?,
     notifications: NotificationSettings,
     onOpenNotifications: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val entry = state.book?.activeEntry ?: return
@@ -86,6 +87,7 @@ fun MainScreen(
         onAddWidget = onAddWidget,
         notifications = notifications,
         onOpenNotifications = onOpenNotifications,
+        onOpenSettings = onOpenSettings,
         modifier = modifier,
     )
 }
@@ -101,6 +103,7 @@ private fun MainContent(
     onAddWidget: (() -> Unit)?,
     notifications: NotificationSettings,
     onOpenNotifications: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val result = remember(entry.response) { OutageParser.parseSaved(entry.response) }
@@ -119,12 +122,24 @@ private fun MainContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.app_name), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-            if (queue != null) {
-                Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
-                    Text(
-                        stringResource(R.string.queue_number, queue.number),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        fontWeight = FontWeight.SemiBold,
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (queue != null) {
+                    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Text(
+                            stringResource(R.string.queue_number, queue.number),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+                Surface(onClick = onOpenSettings, shape = CircleShape) {
+                    Icon(
+                        painterResource(R.drawable.ic_settings),
+                        contentDescription = stringResource(R.string.settings),
+                        modifier = Modifier.padding(11.dp),
                     )
                 }
             }
@@ -221,7 +236,7 @@ private fun NotificationsRowPreview() {
 
 @Composable
 private fun StatusCard(status: PowerStatus, now: Long, modifier: Modifier = Modifier) {
-    val colors = statusColors(status)
+    val colors = statusColors(status, LocalDarkTheme.current)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -357,6 +372,7 @@ private fun DayHeader(label: Int, time: Long) {
 @Composable
 private fun Timeline(ranges: List<TimeRange>, now: Long) {
     val description = stringResource(R.string.timeline_description)
+    val colors = timelineColors(LocalDarkTheme.current)
     val calendar = Calendar.getInstance().apply { timeInMillis = now }
     val nowMinute = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
     Canvas(
@@ -366,17 +382,17 @@ private fun Timeline(ranges: List<TimeRange>, now: Long) {
             .clip(RoundedCornerShape(8.dp))
             .semantics { contentDescription = description },
     ) {
-        drawRect(TimelineOn)
+        drawRect(colors.on)
         val perMinute = size.width / (24 * 60)
         ranges.forEach {
             drawRect(
-                color = TimelineOff,
+                color = colors.off,
                 topLeft = Offset(it.startMinute * perMinute, 0f),
                 size = Size((it.endMinute - it.startMinute) * perMinute, size.height),
             )
         }
         drawRect(
-            color = TimelineNow,
+            color = colors.now,
             topLeft = Offset(nowMinute * perMinute, 0f),
             size = Size(3.dp.toPx(), size.height),
         )
@@ -409,6 +425,7 @@ private fun MainContentPreview() {
             onAddWidget = {},
             notifications = NotificationSettings(),
             onOpenNotifications = {},
+            onOpenSettings = {},
         )
     }
 }

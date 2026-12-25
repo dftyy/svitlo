@@ -15,13 +15,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.mishuz.svitlo.data.NotificationSettings
 
-private enum class Screen { MAIN, ADDRESSES, NEW_ADDRESS, NOTIFICATIONS }
+private enum class Screen { MAIN, ADDRESSES, NEW_ADDRESS, NOTIFICATIONS, SETTINGS }
 
 @Composable
 fun SvitloApp(
     mainViewModel: MainViewModel,
     pickViewModel: AddressPickViewModel,
     notificationsViewModel: NotificationsViewModel,
+    settingsViewModel: SettingsViewModel,
     onAddWidget: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
@@ -49,6 +50,7 @@ fun SvitloApp(
                 onOpenAddresses = { screen = Screen.ADDRESSES },
                 onRefresh = mainViewModel::refresh,
                 onAddWidget = onAddWidget,
+                onOpenSettings = { screen = Screen.SETTINGS },
                 notifications = notifications ?: NotificationSettings(),
                 onOpenNotifications = { screen = Screen.NOTIFICATIONS },
                 modifier = content,
@@ -66,6 +68,11 @@ fun SvitloApp(
             )
 
             Screen.NOTIFICATIONS -> NotificationsScreen(notificationsViewModel, modifier = content)
+
+            Screen.SETTINGS -> {
+                val theme by settingsViewModel.theme.collectAsState()
+                SettingsScreen(theme, settingsViewModel::setTheme, modifier = content)
+            }
 
             Screen.NEW_ADDRESS -> {
                 val pick by pickViewModel.state.collectAsState()
