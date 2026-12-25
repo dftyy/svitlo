@@ -25,7 +25,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 private const val REFRESH_WORK = "refresh-schedule"
 private const val REDRAW_WORK = "redraw-widgets"
@@ -35,13 +34,11 @@ private const val REFRESH_MINUTES = 15L
  * Checks the schedule in the background while there is a widget or notifications are on, and
  * redraws the widgets while there are any.
  */
-fun syncUpdates(context: Context) {
+suspend fun syncUpdates(context: Context) {
     val work = WorkManager.getInstance(context)
     val widgets = hasWidgets(context)
-    // A short read of a small file, needed here because widget events do not wait.
-    val notifications = runBlocking {
+    val notifications =
         NotificationSettingsStore(context.applicationContext.notificationDataStore).settings.first().enabled
-    }
     if (widgets || notifications) {
         work.enqueueUniquePeriodicWork(
             REFRESH_WORK,

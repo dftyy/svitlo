@@ -74,6 +74,8 @@ Shows:
 - Queue number (`queues[0].number`); if an address has several queues, only the first is used
 - Current status: **Світло є** (power on) or **Світла нема** (power off)
 - If the power is on: the next outage time interval
+
+The status uses only today's and tomorrow's schedule. Without an outage left in those two days, it says so. If the power does not return before the end of tomorrow, the return time is unknown.
 - If the power is off: when the power will return
 
 The larger widget also has today's outages as 24 hourly squares with a legend; the current hour is outlined, and an hour is dark if the power is off for any part of it. A day without outages shows only a short text. It is hidden for emergency messages, when the schedule is not in effect, and when the widget is too short.

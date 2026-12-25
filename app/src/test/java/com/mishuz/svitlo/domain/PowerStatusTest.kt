@@ -54,8 +54,8 @@ class PowerStatusTest {
 
         assertEquals(PowerStatus.Off(at(23, 18)), status(result, at(23, 16)))
         assertEquals(PowerStatus.Off(at(23, 18)), status(result, at(23, 17, 59)))
-        // At the end the power is back, and the next one is a week later.
-        assertEquals(PowerStatus.On(Outage(at(30, 16), at(30, 18))), status(result, at(23, 18)))
+        // At the end the power is back, with nothing more today or tomorrow.
+        assertEquals(PowerStatus.On(null), status(result, at(23, 18)))
     }
 
     @Test
@@ -76,10 +76,26 @@ class PowerStatusTest {
     }
 
     @Test
-    fun offForTheWholeWeek() {
+    fun returnIsUnknownWhenOffUntilTheEndOfTomorrow() {
         val allDay = (Calendar.SUNDAY..Calendar.SATURDAY).map { it to listOf(range(0, 24)) }
 
         assertEquals(PowerStatus.Off(null), status(result(*allDay.toTypedArray()), at(23, 12)))
+    }
+
+    @Test
+    fun ignoresOutagesAfterTomorrow() {
+        // 25 December is a Friday. Saturday is not in the schedule, Sunday is.
+        val result = result(
+            Calendar.FRIDAY to listOf(TimeRange(14 * 60 + 30, 18 * 60)),
+            Calendar.SUNDAY to listOf(TimeRange(19 * 60, 22 * 60 + 30)),
+        )
+
+        assertEquals(PowerStatus.On(null), status(result, at(25, 22, 6)))
+        // On Saturday, Sunday is tomorrow.
+        assertEquals(
+            PowerStatus.On(Outage(at(27, 19), at(27, 22, 30))),
+            status(result, at(26, 8)),
+        )
     }
 
     @Test
