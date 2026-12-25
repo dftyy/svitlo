@@ -86,12 +86,11 @@ class MainActivity : ComponentActivity() {
             combine(repository.book, settings) { book, chosen -> book to chosen }
                 .collect { syncNotifications(applicationContext) }
         }
+        // The first value also restores the jobs of widgets added before, or whose jobs were lost.
         lifecycleScope.launch {
             settings.map { it.enabled }.distinctUntilChanged()
                 .collect { syncUpdates(applicationContext) }
         }
-        // For widgets added before, or whose jobs were lost.
-        syncUpdates(applicationContext)
         val canAddWidget = canPinWidgets(this)
         setContent {
             val theme by settingsViewModel.theme.collectAsState()

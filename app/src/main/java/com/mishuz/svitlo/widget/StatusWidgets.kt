@@ -45,8 +45,11 @@ import com.mishuz.svitlo.ui.theme.TimelineOff
 import com.mishuz.svitlo.ui.theme.TimelineOffOnDark
 import com.mishuz.svitlo.ui.theme.TimelineOn
 import com.mishuz.svitlo.ui.theme.statusColors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** The current status of the active address, in a large or a small size. */
 abstract class StatusWidget(private val small: Boolean) : GlanceAppWidget() {
@@ -79,12 +82,12 @@ class LargeStatusWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onEnabled(context: Context) {
         super.onEnabled(context)
-        syncUpdates(context)
+        syncUpdatesLater(context)
     }
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        syncUpdates(context)
+        syncUpdatesLater(context)
     }
 }
 
@@ -93,13 +96,19 @@ class SmallStatusWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onEnabled(context: Context) {
         super.onEnabled(context)
-        syncUpdates(context)
+        syncUpdatesLater(context)
     }
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        syncUpdates(context)
+        syncUpdatesLater(context)
     }
+}
+
+// Widget events arrive on the main thread, which must not wait for the saved settings.
+private fun syncUpdatesLater(context: Context) {
+    val app = context.applicationContext
+    CoroutineScope(Dispatchers.Default).launch { syncUpdates(app) }
 }
 
 // A running widget session only recalculates its content when something it reads changes.
