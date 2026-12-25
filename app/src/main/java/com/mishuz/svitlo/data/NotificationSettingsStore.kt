@@ -6,8 +6,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 interface NotificationSettingsRepository {
@@ -35,6 +37,19 @@ class NotificationSettingsStore(private val dataStore: DataStore<Preferences>) :
         }
     }
 
+    /** The keys of the notifications already dealt with. Each starts with the time it is about. */
+    suspend fun sent(): Set<String> = dataStore.data.first()[SENT].orEmpty()
+
+    /** Also forgets keys that are too old to come up again. */
+    suspend fun markSent(keys: Set<String>, now: Long) {
+        dataStore.edit { preferences ->
+            val recent = preferences[SENT].orEmpty().filter {
+                (it.substringBefore('|').toLongOrNull() ?: 0) > now - KEEP_SENT_MILLIS
+            }
+            preferences[SENT] = recent.toSet() + keys
+        }
+    }
+
     private fun read(preferences: Preferences): NotificationSettings {
         val defaults = NotificationSettings()
         return NotificationSettings(
@@ -54,5 +69,7 @@ class NotificationSettingsStore(private val dataStore: DataStore<Preferences>) :
         val QUIET_HOURS = booleanPreferencesKey("quiet_hours")
         val QUIET_START = intPreferencesKey("quiet_start")
         val QUIET_END = intPreferencesKey("quiet_end")
+        val SENT = stringSetPreferencesKey("sent")
+        const val KEEP_SENT_MILLIS = 3 * 24 * 60 * 60 * 1000L
     }
 }

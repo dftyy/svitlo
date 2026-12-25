@@ -95,7 +95,7 @@ private fun upcomingOutages(queue: OutageQueue, now: Long, timeZone: TimeZone): 
     return joined.filter { it.end > now }
 }
 
-private fun timeAt(now: Long, timeZone: TimeZone, dayOffset: Int, minuteOfDay: Int): Long =
+internal fun timeAt(now: Long, timeZone: TimeZone, dayOffset: Int, minuteOfDay: Int): Long =
     Calendar.getInstance(timeZone).apply {
         timeInMillis = now
         add(Calendar.DAY_OF_YEAR, dayOffset)

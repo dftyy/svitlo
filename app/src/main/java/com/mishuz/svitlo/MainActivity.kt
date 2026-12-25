@@ -20,6 +20,7 @@ import com.mishuz.svitlo.data.NotificationSettingsStore
 import com.mishuz.svitlo.data.OutageApi
 import com.mishuz.svitlo.data.addressDataStore
 import com.mishuz.svitlo.data.notificationDataStore
+import com.mishuz.svitlo.notify.syncNotifications
 import com.mishuz.svitlo.ui.AddressPickViewModel
 import com.mishuz.svitlo.ui.MainViewModel
 import com.mishuz.svitlo.ui.NotificationsViewModel
@@ -29,6 +30,9 @@ import com.mishuz.svitlo.widget.AddWidgetSheet
 import com.mishuz.svitlo.widget.canPinWidgets
 import com.mishuz.svitlo.widget.syncUpdates
 import com.mishuz.svitlo.widget.updateWidgets
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -62,6 +66,17 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repository.book.collect { updateWidgets(applicationContext) }
         }
+        // Notifications depend on the schedule and the settings, background checks on the switch.
+        val settings = NotificationSettingsStore(applicationContext.notificationDataStore).settings
+            .distinctUntilChanged()
+        lifecycleScope.launch {
+            combine(repository.book, settings) { book, chosen -> book to chosen }
+                .collect { syncNotifications(applicationContext) }
+        }
+        lifecycleScope.launch {
+            settings.map { it.enabled }.distinctUntilChanged()
+                .collect { syncUpdates(applicationContext) }
+        }
         // For widgets added before, or whose jobs were lost.
         syncUpdates(applicationContext)
         val canAddWidget = canPinWidgets(this)
@@ -86,5 +101,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         mainViewModel.refresh()
+        // The permission for notifications may have just been given.
+        lifecycleScope.launch { syncNotifications(applicationContext) }
     }
 }

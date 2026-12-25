@@ -42,4 +42,16 @@ class NotificationSettingsTest {
 
         assertEquals(chosen, store.settings.first())
     }
+
+    @Test
+    fun remembersSentNotificationsForSomeDays() = runBlocking {
+        val file = File(folder.root, "sent.preferences_pb")
+        val store = NotificationSettingsStore(PreferenceDataStoreFactory.create { file })
+        val day = 24 * 60 * 60 * 1000L
+
+        store.markSent(setOf("$day|OUTAGE|a"), now = day)
+        store.markSent(setOf("${5 * day}|OUTAGE|a"), now = 5 * day)
+
+        assertEquals(setOf("${5 * day}|OUTAGE|a"), store.sent())
+    }
 }

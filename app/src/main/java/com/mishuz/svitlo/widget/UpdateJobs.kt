@@ -13,32 +13,47 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.mishuz.svitlo.data.AddressStore
+import com.mishuz.svitlo.data.NotificationSettingsStore
 import com.mishuz.svitlo.data.OutageApi
 import com.mishuz.svitlo.data.addressDataStore
+import com.mishuz.svitlo.data.notificationDataStore
 import com.mishuz.svitlo.data.refreshSchedule
+import com.mishuz.svitlo.notify.syncNotifications
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
 private const val REFRESH_WORK = "refresh-schedule"
 private const val REDRAW_WORK = "redraw-widgets"
 private const val REFRESH_MINUTES = 15L
 
-/** Runs the background jobs while there is a widget, and stops them when there is none. */
+/**
+ * Checks the schedule in the background while there is a widget or notifications are on, and
+ * redraws the widgets while there are any.
+ */
 fun syncUpdates(context: Context) {
     val work = WorkManager.getInstance(context)
-    if (hasWidgets(context)) {
+    val widgets = hasWidgets(context)
+    // A short read of a small file, needed here because widget events do not wait.
+    val notifications = runBlocking {
+        NotificationSettingsStore(context.applicationContext.notificationDataStore).settings.first().enabled
+    }
+    if (widgets || notifications) {
         work.enqueueUniquePeriodicWork(
             REFRESH_WORK,
             ExistingPeriodicWorkPolicy.UPDATE,
             PeriodicWorkRequestBuilder<RefreshWorker>(REFRESH_MINUTES, TimeUnit.MINUTES).build(),
         )
-        scheduleRedraw(context, ExistingWorkPolicy.REPLACE)
     } else {
         work.cancelUniqueWork(REFRESH_WORK)
+    }
+    if (widgets) {
+        scheduleRedraw(context, ExistingWorkPolicy.REPLACE)
+    } else {
         work.cancelUniqueWork(REDRAW_WORK)
     }
 }
@@ -76,6 +91,7 @@ class RefreshWorker(context: Context, parameters: WorkerParameters) :
         val repository = AddressStore(applicationContext.addressDataStore)
         repository.book.first().active?.let { refreshSchedule(it, repository, OutageApi()) }
         updateWidgets(applicationContext)
+        syncNotifications(applicationContext)
         return Result.success()
     }
 }
@@ -92,7 +108,7 @@ class RedrawWorker(context: Context, parameters: WorkerParameters) :
     }
 }
 
-/** Redraws the widgets when the user changes the time or the time zone. */
+/** Redraws the widgets and resets the alarms when the time or the time zone changes. */
 class TimeChangeReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -106,6 +122,7 @@ class TimeChangeReceiver : BroadcastReceiver() {
             try {
                 updateWidgets(context.applicationContext)
                 syncUpdates(context.applicationContext)
+                syncNotifications(context.applicationContext)
             } finally {
                 pending.finish()
             }

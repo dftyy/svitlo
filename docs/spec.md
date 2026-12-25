@@ -42,6 +42,8 @@ The other settings are shown when notifications are on, and the start and end ti
 - Warnings are for the active address only.
 - One warning is sent per outage. Touching periods count as one outage, also across midnight.
 - Only today's and tomorrow's schedule is used.
+- If the start of an outage changes after its warning, a new warning is sent.
+- No power return notification is sent for an outage that lasts to the end of tomorrow.
 - If an outage first appears when it is closer than the chosen time, the warning is sent at once.
 - No warnings are sent while the schedule is not in effect.
 - A notification that falls within quiet hours is not sent, also not later.
